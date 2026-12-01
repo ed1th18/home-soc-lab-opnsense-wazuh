@@ -1,0 +1,29 @@
+<!-- Reglas personalizadas para correlacionar alertas de Suricata desde SOC_DMZ -->
+<!-- Ruta en Wazuh Manager: /var/ossec/etc/rules/local_rules.xml -->
+
+<group name="local,suricata,soc_dmz,">
+
+  <!-- Regla 100100: Cualquier alerta IDS originada desde la red SOC_DMZ (192.168.20.0/24) -->
+  <rule id="100100" level="8">
+    <if_sid>86601</if_sid>
+    <srcip>192.168.20.0/24</srcip>
+    <description>Suricata IDS: Actividad sospechosa detectada desde SOC_DMZ ($(srcip) -> $(dstip))</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>ids,suricata,dmz_alert,</group>
+  </rule>
+
+  <!-- Regla 100101: Correlación de escaneo activo (múltiples alertas en menos de 60 segundos) -->
+  <rule id="100101" level="12" frequency="5" timeframe="60">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_source_ip />
+    <description>ALERTA CRÍTICA SOC: Escaneo o ataque sostenido desde $(srcip) hacia SOC_LAN</description>
+    <mitre>
+      <id>T1595</id>
+      <id>T1046</id>
+    </mitre>
+    <group>ids,suricata,attack,active_scan,</group>
+  </rule>
+
+</group>

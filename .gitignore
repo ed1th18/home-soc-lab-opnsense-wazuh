@@ -1,0 +1,18 @@
+# Imágenes de máquinas virtuales y discos pesados
+*.ova
+*.ovf
+*.vdi
+*.vmdk
+*.iso
+
+# Respaldos de configuración con credenciales o llaves
+*.xml
+!detections/local_rules.xml
+*.key
+*.pem
+id_rsa*
+
+# Archivos temporales del sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
